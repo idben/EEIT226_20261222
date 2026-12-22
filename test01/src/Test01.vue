@@ -7,6 +7,8 @@
     // 響應式資料在 template 中可以直接使用
     // 在 script 中要多 .value 才能讀取與修改
     count.value +=1
+    items.value.unshift("葡萄")
+    items.value[1] = "西瓜"
 </script>
 <template>
     <div>
