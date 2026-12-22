@@ -8,6 +8,15 @@ const fruits = ref([
 ])
 const newFruit = ref('');
 
+const addFruit = ()=>{
+    // console.log(Date.now());
+    if(!newFruit.value) return;
+    fruits.value.push({ 
+        id: Date.now(), 
+        name: newFruit.value 
+    })
+    newFruit.value = ""
+}
 </script>
 <template>
     <div>
@@ -17,8 +26,24 @@ const newFruit = ref('');
             </li> -->
             <li v-for="(fruit, index) in fruits" :key="'fruits' + index">
                 {{ index + 1 }}. {{ fruit.name }}
+                <i class="fa-solid fa-square-minus del-icon" @click="fruits.splice(index, 1)"></i>
             </li>
         </ul>
+        <input type="text" v-model.trim="newFruit" @keyup.enter="addFruit">
     </div>
 </template>
-<style scoped></style>
+<style scoped>
+ul{
+    li{
+        display: flex;
+        align-items: center;
+        &:hover{
+            background-color: #f7e2b2;
+        }
+        .del-icon{
+            margin-left: auto;
+            cursor: pointer;
+        }
+    }
+}
+</style>
