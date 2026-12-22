@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        .row {
+            display: flex;
+
+            input {
+                flex: 1;
+            }
+        }
+
+        .ctrl {
+            display: flex;
+            justify-content: flex-end;
+        }
+    </style>
+    <title>阻止表單傳遞</title>
+</head>
+
+<body>
+    <h1>阻止表單傳遞</h1>
+    <form action="">
+        <div class="row">
+            <label>id</label>
+            <input name="id" type="text">
+        </div>
+        <div class="row">
+            <label>password</label>
+            <input name="password" type="password">
+        </div>
+        <div class="ctrl">
+            <button>送出</button>
+        </div>
+    </form>
+
+    <script>
+        const form01 = document.querySelector("form");
+        console.log(form01);
+
+        form01.addEventListener("submit", function(event){
+            event.preventDefault();
+            // 很多驗證
+            // 驗證OK再送出
+            // form01.submit();
+            // event.target.submit();
+        });
+        
+    </script>
+</body>
+
+</html>
